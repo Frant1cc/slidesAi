@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mongosh:*)",
+      "Bash(go get:*)",
+      "Bash(go install:*)",
+      "Bash(swag init:*)",
+      "Bash(go build:*)"
+    ]
+  }
+}
