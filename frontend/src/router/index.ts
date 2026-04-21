@@ -1,30 +1,31 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Login from '@/pages/Login.vue'
-import Home from '@/pages/Home.vue'
+import Create from '@/pages/Create.vue'
+import Repository from '@/pages/Repository.vue'
+import Presentation from '@/pages/Presentation.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    {
-      path: '/home',
-      name: 'home',
-      component: Home,
-    },
-    {
-      path: '/login',
-      name: 'login',
-      component: Login,
-    },
+    { path: '/', redirect: '/login' },
+    { path: '/login', name: 'login', component: Login },
+    { path: '/create', name: 'create', component: Create },
+    { path: '/repository', name: 'repository', component: Repository },
+    { path: '/presentation', name: 'presentation', component: Presentation },
   ],
 })
 
 router.beforeEach((to) => {
-  const token = localStorage.getItem('token')
-  if (!token && to.path !== '/login') {
-    return '/login'
-  }
-  if (token && to.path === '/login') {
-    return '/home'
+  try {
+    const token = localStorage.getItem('token')
+    if (!token && to.path !== '/login') {
+      return '/login'
+    }
+    if (token && to.path === '/login') {
+      return '/create'
+    }
+  } catch (e) {
+    // ignore storage errors
   }
 })
 

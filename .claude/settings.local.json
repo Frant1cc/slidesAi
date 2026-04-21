@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/frant1c/Desktop/Code/slidesAi/frontend/src -type f -name *.ts -o -name *.tsx)",
+      "Bash(go build:*)",
+      "Bash(swag init:*)",
+      "Bash(go install:*)",
+      "Bash(~/go/bin/swag init:*)",
+      "Bash(go get:*)"
+    ]
+  }
+}

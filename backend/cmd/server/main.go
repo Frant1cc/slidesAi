@@ -7,10 +7,17 @@ import (
 	"syscall"
 
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 	"slidesAi/cmd/server/docs"
 	"slidesAi/internal/db"
 	"slidesAi/internal/router"
 )
+
+func init() {
+	if err := godotenv.Load(); err != nil {
+		log.Println("No .env file found")
+	}
+}
 
 func main() {
 	const mongoURI = "mongodb://admin:password@localhost:27017"

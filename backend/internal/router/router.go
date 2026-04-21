@@ -42,4 +42,17 @@ func Setup(r *gin.Engine) {
 		auth.POST("/login", handlers.Login)
 		auth.POST("/register", handlers.Register)
 	}
+
+	ai := r.Group("/api/ai")
+	{
+		ai.POST("/chat", handlers.Chat)
+	}
+
+	presentation := r.Group("/api/presentation")
+	{
+		presentation.POST("", handlers.SavePresentation)
+		presentation.GET("", handlers.GetPresentations)
+		presentation.GET("/:id", handlers.GetPresentation)
+		presentation.DELETE("/:id", handlers.DeletePresentation)
+	}
 }
